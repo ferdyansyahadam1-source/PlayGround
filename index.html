@@ -2,42 +2,50 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-  <meta name="theme-color" content="#101611">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111713">
   <title>IRON FRONT — 1944</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <main id="game-shell">
-    <canvas id="world" aria-label="World War II first-person shooter game"></canvas>
-    <div class="film-grain"></div>
+  <main class="game-shell">
+    <canvas id="scene" aria-label="Low-poly World War II first-person game"></canvas>
     <div class="vignette"></div>
     <header class="topbar">
-      <div class="brand"><span class="brand-mark">IF</span><span>IRON FRONT<small>EUROPE · 1944</small></span></div>
-      <div class="mission-tag"><i></i><span id="mission-label">OPERATION OVERLORD</span></div>
-      <button class="sound-btn" id="sound-btn" aria-label="Toggle sound">♫ <span>SOUND ON</span></button>
+      <a class="brand" href="#" aria-label="Iron Front home"><span class="brand-mark">IF</span><span>IRON FRONT <small>FIELD OPERATIONS</small></span></a>
+      <div class="mission-tag"><i></i> OPERATION OVERLORD <span>•</span> 06 JUN 1944</div>
+      <button id="pauseBtn" class="icon-btn" aria-label="Pause game">Ⅱ</button>
     </header>
-    <section class="hud" id="hud">
-      <div class="mission-card"><div class="eyebrow">FIELD ORDERS <span id="weather-icon">☀</span></div><strong id="objective">Clear the beachhead</strong><div class="objective-progress"><span id="progress-bar"></span></div><small><b id="kills">0</b> / <span id="goal">8</span> HOSTILES NEUTRALIZED</small></div>
-      <div class="center-readout"><span class="location-pin">⌖</span><div><b id="location">OMAHA BEACH</b><small id="conditions">06:42 · OVERCAST</small></div></div>
-      <div class="status-card"><div class="status-label">VITALS <span id="health-value">100</span></div><div class="health-track"><span id="health-bar"></span></div><div class="status-bottom"><span>▰ <b id="stamina-value">100</b></span><span class="alive-dot"></span><span>COMBAT READY</span></div></div>
+
+    <section class="mission-panel" id="missionPanel">
+      <div class="panel-kicker"><span class="kicker-line"></span> FIELD BRIEFING <span class="kicker-line"></span></div>
+      <h1>THE LONGEST<br><em>DAY.</em></h1>
+      <p class="briefing">Push inland from the coast. Clear the enemy patrols and hold the line.</p>
+      <div class="briefing-meta"><div><span>THEATER</span><b id="theaterName">NORMANDY, FRANCE</b></div><div><span>CONDITIONS</span><b id="briefWeather">OVERCAST · DAWN</b></div></div>
+      <div class="map-picker" role="group" aria-label="Select battlefield">
+        <button class="map-option active" data-map="normandy"><span class="map-icon beach-icon"></span><span><b>OMAHA BEACH</b><small>Normandy · Coastal</small></span><i>01</i></button>
+        <button class="map-option" data-map="ardenne"><span class="map-icon forest-icon"></span><span><b>ARDENNE FOREST</b><small>Belgium · Woodland</small></span><i>02</i></button>
+        <button class="map-option" data-map="ruins"><span class="map-icon ruins-icon"></span><span><b>CAEN OUTSKIRTS</b><small>France · Ruins</small></span><i>03</i></button>
+      </div>
+      <button id="deployBtn" class="deploy-btn"><span>DEPLOY TO BATTLE</span><b>→</b></button>
+      <div class="briefing-footer"><span>ENLISTED · RIFLEMAN</span><span>MISSION 01 / 03</span></div>
     </section>
-    <div class="crosshair" id="crosshair"><i></i><i></i><i></i><i></i><b></b></div>
-    <div class="hit-marker" id="hit-marker">✕</div>
-    <div class="damage-flash" id="damage-flash"></div>
-    <div class="toast" id="toast"></div>
-    <section class="weapon-hud"><div class="weapon-name"><span class="weapon-icon">⌁</span><div><b id="weapon-name">M1 GARAND</b><small>7.62 × 63 MM · SEMI-AUTO</small></div></div><div class="ammo"><strong id="ammo-count">8</strong><span>/ <b id="reserve-count">64</b><small>ROUNDS</small></span></div><div class="weapon-switch"><span>1</span> RIFLE <span class="divider">·</span> <span>R</span> RELOAD</div></section>
-    <div class="controls-hint" id="controls-hint"><span>W A S D</span> MOVE <i>·</i> <span>MOUSE</span> AIM <i>·</i> <span>CLICK</span> FIRE <i>·</i> <span>SHIFT</span> SPRINT</div>
-    <div class="mobile-controls" id="mobile-controls"><div class="stick-zone" id="stick-zone"><div class="stick" id="stick"></div></div><div class="mobile-actions"><button id="mobile-aim">◎</button><button id="mobile-fire">FIRE</button><button id="mobile-reload">↻</button></div></div>
-    <div class="screen" id="start-screen">
-      <div class="start-content"><div class="chapter">CAMPAIGN · CHAPTER I <span>06 JUNE 1944</span></div><h1>THE LONGEST<br><em>DAY.</em></h1><p class="lead">Hold the line. Push inland.<br>History is waiting on the other side.</p>
-        <div class="briefing"><div><small>THEATER</small><b id="brief-map">NORMANDY · OMAHA</b></div><div><small>CONDITIONS</small><b id="brief-weather">COLD · OVERCAST</b></div><div><small>LOADOUT</small><b>M1 GARAND · M1911</b></div></div>
-        <div class="map-picker"><button class="map-option selected" data-map="normandy"><span>01</span> NORMANDY</button><button class="map-option" data-map="ardennes"><span>02</span> ARDENNES</button></div>
-        <button class="deploy-btn" id="deploy"><span>DEPLOY TO FRONT</span><b>→</b></button><div class="start-foot">WASD MOVE <i>·</i> MOUSE LOOK <i>·</i> LEFT CLICK FIRE <i>·</i> R RELOAD</div></div>
-      <div class="start-aside"><div class="medal">✦</div><div class="aside-line"></div><small>ALLIED<br>EXPEDITIONARY<br>FORCE</small><span class="aside-coordinate">49°20′N &nbsp; 00°50′W</span></div>
-    </div>
-    <div class="screen hidden" id="end-screen"><div class="end-card"><div class="chapter" id="end-kicker">MISSION COMPLETE</div><h2 id="end-title">BEACHHEAD<br><em>SECURED.</em></h2><p id="end-copy">You've cleared the way for the next wave.</p><div class="score-row"><span>HOSTILES</span><b id="final-kills">8</b><i>·</i><span>TIME</span><b id="final-time">02:14</b></div><button class="deploy-btn" id="restart"><span>FIGHT AGAIN</span><b>↻</b></button></div></div>
-    <footer><span>IRON FRONT <i>—</i> FIELD SIMULATION</span><span id="fps-label">RENDER · OPTIMIZED</span></footer>
+
+    <section class="hud hidden" id="hud">
+      <div class="objective"><span class="objective-icon">✳</span><div><small>CURRENT OBJECTIVE</small><b>ELIMINATE HOSTILE PATROL</b><div class="objective-progress"><span id="objectiveBar"></span></div></div><strong id="objectiveCount">0 / 6</strong></div>
+      <div class="weather-chip"><span id="weatherGlyph">☁</span><span><b id="weatherLabel">OVERCAST</b><small id="timeLabel">06:14 AM</small></span></div>
+      <div class="status-row"><div class="status-card"><small>HEALTH</small><b id="healthNum">100</b><span class="health-track"><i id="healthBar"></i></span></div><div class="status-card ammo-card"><small>M1 GARAND <span>7.62×63MM</span></small><b><i id="ammoNum">8</i><sup>/ 8</sup></b><span class="ammo-caption">CLIP <i id="clipNum">12</i></span></div></div>
+      <div class="crosshair"><i></i><i></i><i></i><i></i><b></b></div>
+      <div class="hit-marker" id="hitMarker">×</div>
+      <div class="toast" id="toast">PATROL ELIMINATED</div>
+      <div class="controls-hint" id="controlsHint"><span>W A S D</span> MOVE <i>·</i> <span>MOUSE</span> AIM <i>·</i> <span>CLICK</span> FIRE <i>·</i> <span>R</span> RELOAD</div>
+      <div class="touch-controls" id="touchControls"><button id="fireTouch">FIRE</button><button id="reloadTouch">↻</button><div class="touch-pad"><button data-move="forward">▲</button><div><button data-move="left">◀</button><button data-move="back">▼</button><button data-move="right">▶</button></div></div></div>
+      <div class="ammo-warning hidden" id="ammoWarning">RELOADING</div>
+    </section>
+    <section class="pause-panel hidden" id="pausePanel"><span>FIELD PAUSED</span><h2>Catch your breath.</h2><p>The front can wait a moment.</p><button id="resumeBtn" class="deploy-btn"><span>RETURN TO FIELD</span><b>→</b></button><button id="backBriefing" class="text-btn">END MISSION</button></section>
+    <section class="end-panel hidden" id="endPanel"><span>MISSION REPORT</span><h2 id="endTitle">OBJECTIVE COMPLETE</h2><p id="endText">The beachhead is secure. Well done, soldier.</p><div class="report-stat"><span>HOSTILES ELIMINATED</span><b id="finalKills">06</b></div><button id="againBtn" class="deploy-btn"><span>DEPLOY AGAIN</span><b>→</b></button></section>
+    <div class="screen-flash" id="screenFlash"></div>
+    <div class="start-note" id="startNote">CLICK DEPLOY TO ENTER THE FIELD</div>
   </main>
   <script src="game.js"></script>
 </body>
